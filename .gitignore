@@ -1,0 +1,3 @@
+data/vehicles.json
+html/img/*
+!html/img/.gitkeep

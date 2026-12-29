@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="hidden">
+        <aside id="side">
+            <div class="brand">
+                <div class="logo" id="logo"></div>
+                <h1 id="title">Dealership</h1>
+            </div>
+
+            <div class="balance">
+                <span>Your balance</span>
+                <strong id="money">$0</strong>
+            </div>
+
+            <nav id="tabs"></nav>
+
+            <div class="spacer"></div>
+            <button id="modeBtn" class="ghost hidden">⚙ Manage vehicles</button>
+        </aside>
+
+        <main>
+            <div class="topbar">
+                <div id="adminTitle" class="hidden">Vehicle manager</div>
+                <div id="filters">
+                    <input id="search" type="search" placeholder="Search vehicles…" autocomplete="off">
+                    <select id="sort">
+                        <option value="name">Name</option>
+                        <option value="low">Price: low → high</option>
+                        <option value="high">Price: high → low</option>
+                    </select>
+                </div>
+                <button id="closeBtn" title="Close (Esc)">✕</button>
+            </div>
+
+            <section id="shop">
+                <div id="list"></div>
+                <div id="empty" class="hidden">No vehicles found.</div>
+            </section>
+
+            <section id="admin" class="hidden">
+                <form id="form" autocomplete="off">
+                    <label>Spawn name<input id="fModel" placeholder="adder" required></label>
+                    <label>Display name<input id="fLabel" placeholder="Truffade Adder" required></label>
+                    <label>Category<input id="fCategory" placeholder="Super" list="cats" required></label>
+                    <label>Price ($)<input id="fPrice" type="number" min="0" placeholder="1000000" required></label>
+                    <datalist id="cats"></datalist>
+                    <div class="row">
+                        <button type="submit" class="primary" id="saveBtn">Add vehicle</button>
+                        <button type="button" class="ghost" id="currentBtn">Use vehicle I'm in</button>
+                        <button type="button" class="ghost" id="clearBtn">Clear</button>
+                    </div>
+                </form>
+                <div id="adminList"></div>
+            </section>
+        </main>
+
+        <div id="msg"></div>
+
+        <div id="modal" class="hidden">
+            <div class="dialog">
+                <div id="mThumb" class="thumb"></div>
+                <h2 id="mName"></h2>
+                <div class="rows">
+                    <div><span>Price</span><b id="mPrice"></b></div>
+                    <div><span>Balance</span><b id="mBal"></b></div>
+                    <div class="after"><span>After purchase</span><b id="mAfter"></b></div>
+                </div>
+                <div class="actions">
+                    <button id="mCancel" class="ghost">Cancel</button>
+                    <button id="mConfirm" class="primary">Confirm purchase</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
